@@ -1,17 +1,16 @@
 const SVG_NS = "http://www.w3.org/2000/svg"; // SVG namespace.
 type direction = 0 | 90 | 180 | 270; // Direction of the edge or corner. 0 is top, 90 is right, 180 is bottom, 270 is left.
-
 /**
  * Generates a speech bubble element with the given contents.
  * @param contents Array of strings or string to be displayed in the speech bubble. 
- * @param borderWidth Width of the border in pixels. Default is 1.
+ * @param strokeWidth Width of the stroke in pixels. Default is 1.
  * @param cornerRadius Radius of the corners in pixels. Default is 20.
  * @returns HTMLDivElement containing the speech bubble.
  */
 export function generateBubble(
     contents: string[] | string,
-    borderWidth: number = 1,
-    cornerRadius: number = 20
+    strokeWidth: number = 1,
+    cornerRadius: number = 20,
 ): HTMLDivElement {
     // Parent container for speech bubble. Contains background and dialogue.
     const container = document.createElement(
@@ -40,43 +39,43 @@ export function generateBubble(
 
     const area1 = createCorner(
         cornerRadius,
-        borderWidth,
+        strokeWidth,
         0
     );
     const area2 = createEdge(
         cornerRadius,
-        borderWidth,
+        strokeWidth,
         0
     );
     const area3 = createCorner(
         cornerRadius,
-        borderWidth,
+        strokeWidth,
         90
     );
     const area4 = createEdge(
         cornerRadius,
-        borderWidth,
+        strokeWidth,
         270
     );
     const area5 = createCenter();
     const area6 = createEdge(
         cornerRadius,
-        borderWidth,
+        strokeWidth,
         90
     );
     const area7 = createCorner(
         cornerRadius,
-        borderWidth,
+        strokeWidth,
         270
     );
     const area8 = createEdge(
         cornerRadius,
-        borderWidth,
+        strokeWidth,
         180
     );
     const area9 = createCorner(
         cornerRadius,
-        borderWidth,
+        strokeWidth,
         180
     );
     background.append(
@@ -117,13 +116,13 @@ export function generateBubble(
 /**
  * Creates a corner element for the speech bubble. 
  * @param cornerRadius Viewbox size.
- * @param borderWidth Width of the border in pixels.
+ * @param strokeWidth Width of the stroke in pixels.
  * @param rotation Rotation of the corner in degrees. 0 is top left, 90 is top right, 180 is bottom right, 270 is bottom left.
  * @returns 
  */
 function createCorner(
     cornerRadius: number,
-    borderWidth: number = 1,
+    strokeWidth: number = 1,
     rotation: direction = 0
 ): SVGElement {
     const corner = document.createElementNS(
@@ -143,7 +142,7 @@ function createCorner(
         `${cornerRadius}px`
     );
 
-    const space = borderWidth / 2;
+    const space = strokeWidth / 2;
 
     const path = document.createElementNS(
         SVG_NS,
@@ -151,7 +150,7 @@ function createCorner(
     );
     path.setAttribute(
         "stroke-width",
-        `${borderWidth}`
+        `${strokeWidth}`
     );
     path.setAttribute(
         "d",
@@ -189,13 +188,13 @@ function createCorner(
 /**
  * Creates an edge element for the speech bubble.
  * @param size Viewbox size.
- * @param borderWidth Width of the border in pixels.
+ * @param strokeWidth Width of the stroke in pixels.
  * @param rotation Rotation of the edge in degrees. 0 is top, 90 is right, 180 is bottom, 270 is left.
  * @returns 
  */
 function createEdge(
     size: number,
-    borderWidth: number = 1,
+    strokeWidth: number = 1,
     rotation: direction = 0
 ): SVGElement {
     let width: number = 1;
@@ -221,7 +220,7 @@ function createEdge(
         "none"
     );
 
-    const space = borderWidth / 2;
+    const space = strokeWidth / 2;
 
     const path = document.createElementNS(
         SVG_NS,
@@ -240,7 +239,7 @@ function createEdge(
     }
     path.setAttribute(
         "stroke-width",
-        `${borderWidth}`
+        `${strokeWidth}`
     );    
     path.setAttribute(
         "vector-effect",
