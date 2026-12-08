@@ -69,6 +69,7 @@
 .dialogue-content {
     margin: 0;
     line-height: 1.5;
+    font-family: var(--dialogue-font);
 }
 
 .dialogue-content+.dialogue-content {

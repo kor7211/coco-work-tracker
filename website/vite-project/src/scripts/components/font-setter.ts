@@ -2,10 +2,12 @@ import { getCurrentLanguage ,registerLanguageChangeCallback } from "../core/lang
 
 const fonts: Record<string, Record<string, string>> = {
     "en": {
-        "--ui-font": '"EnUI", sans-serif'
+        "--ui-font": '"EnUI", sans-serif',
+        "--dialogue-font": '"EnDialogue", sans-serif'
     },
     "ja": {
-        "--ui-font": '"EnUI", "JaUI", sans-serif'
+        "--ui-font": '"EnUI", "JaUI", sans-serif',
+        "--dialogue-font": '"EnDialogue", "JaDialogue", sans-serif'
     }
 }
 

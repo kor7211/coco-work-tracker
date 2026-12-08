@@ -11,6 +11,15 @@
     font-family: "JaUI";
     src: url("../assets/fonts/ja/MPLUSRounded1c-Regular.ttf") format("truetype")
 }
+@font-face {
+    font-family: "EnDialogue";
+    src: url("../assets/fonts/en/ArchivoBlack-Regular.ttf") format("truetype");
+    unicode-range: U+0000-024F;
+}
+@font-face {
+    font-family: "JaDialogue";
+    src: url("../assets/fonts/ja/MPLUSRounded1c-Bold.ttf") format("truetype")
+}
 :root {
     /* (old)colors
     --main-color: hsl(180, 47%, 56%);
@@ -46,4 +55,5 @@
 
     /* fonts */
     --ui-font: "EnUI", sans-serif;
+    --dialogue-font: "EnDialogue", sans-serif;
 }

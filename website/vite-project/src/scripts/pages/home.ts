@@ -1,5 +1,6 @@
 import "../../styles/home.css";
 
+import "../core/language_manager.ts"
 import "../components/font-setter.ts";
 import "../components/i18n_setter.ts";
 import "../components/i18n_button.ts";
@@ -18,6 +19,7 @@ const contents = [
     "This is test content. First line can be long like this.",
     "You can add second line!",
     "Third line is also possible. This is a test for the speech bubble component.",
+    "日本語にも対応しています。これはテストです。",
 ];
 const testBubble = generateBubble(
     contents,
