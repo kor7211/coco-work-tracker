@@ -5,7 +5,7 @@ const fonts: Record<string, Record<string, string>> = {
         "--ui-font": '"EnUI", sans-serif'
     },
     "ja": {
-        "--ui-font": '"EnUI", sans-serif'
+        "--ui-font": '"EnUI", "JaUI", sans-serif'
     }
 }
 

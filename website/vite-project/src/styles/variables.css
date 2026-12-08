@@ -4,7 +4,12 @@
 
 @font-face {
     font-family: "EnUI";
-    src: url("../assets/fonts/en/Nunito-VariableFont_wght.ttf") format("truetype")
+    src: url("../assets/fonts/en/Nunito-VariableFont_wght.ttf") format("truetype");
+    unicode-range: U+0000-024F;
+}
+@font-face {
+    font-family: "JaUI";
+    src: url("../assets/fonts/ja/MPLUSRounded1c-Regular.ttf") format("truetype")
 }
 :root {
     /* (old)colors
