@@ -29,12 +29,14 @@ const testBubble = generateBubble(
 wind.append(testBubble);
 
 import testDialogueJson from "../../assets/dialogue-data/test-dialogue.json" with { type: "json" };
-import { DialogueManager } from "../components/dialogue_manager.ts";
+import { DialogueManager, type DialogueData } from "../components/dialogue_manager.ts";
 
-const dialogueManager = new DialogueManager(testDialogueJson);
+const testDialogue: DialogueData = testDialogueJson as DialogueData;
+const dialogueManager = new DialogueManager(testDialogue);
 let current: any = dialogueManager.initialize();
 console.log(current);
 document.addEventListener("click", ()=> {
+    if (current === null) return;
     current = dialogueManager.next(
         current.type === "choice"? current.options[1] : null
     );

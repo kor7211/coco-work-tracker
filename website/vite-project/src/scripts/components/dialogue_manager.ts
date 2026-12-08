@@ -1,35 +1,34 @@
-interface DialogueData {
+export interface DialogueData {
     id: string;
     startNode: string;
     nodes: Record<string, DNode>;
 };
-interface Message {
+export interface Message {
     type: "message";
     character: string;
     text: string[] | string;
     next: string;
 };
-interface Choice {
+export interface Choice {
     type: "choice";
     options: Option[];
 }
-interface Option {
+export interface Option {
     text: string[] | string;
     next: string;
 }
-interface End {
+export interface End {
     type: "end";
 }
-type DNode = Message | Choice | End;
+export type DNode = Message | Choice | End;
 
 export class DialogueManager {
 
     private nodes: Record<string, DNode>;
     private currentNode: DNode;
     constructor(
-        dialogueJson: object 
+        dialogue: DialogueData 
     ) {
-        const dialogue = convertDialogue(dialogueJson);
 
         this.nodes = dialogue.nodes;
         this.currentNode = getNextNode(this.nodes, dialogue.startNode);
@@ -74,12 +73,4 @@ function getNextNode(
         throw new Error(`Next dialog node not found: ${key}`);
     }
     return next;
-}
-
-function convertDialogue(
-    jsonObj: object
-): DialogueData {
-    const converted: DialogueData = jsonObj as DialogueData;
-
-    return converted;
 }
