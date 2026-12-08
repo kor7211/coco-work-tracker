@@ -133,10 +133,6 @@ function createCorner(
         `0 0 ${cornerRadius} ${cornerRadius}`
     );
     corner.setAttribute(
-        "preserveAspectRatio",
-        "meet"
-    );
-    corner.setAttribute(
         "width",
         `${cornerRadius}px`
     );
