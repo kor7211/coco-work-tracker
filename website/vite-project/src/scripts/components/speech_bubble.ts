@@ -3,13 +3,13 @@ type direction = 0 | 90 | 180 | 270; // Direction of the edge or corner. 0 is to
 
 /**
  * Generates a speech bubble element with the given contents.
- * @param contents Array of strings to be displayed in the speech bubble. 
+ * @param contents Array of strings or string to be displayed in the speech bubble. 
  * @param borderWidth Width of the border in pixels. Default is 1.
  * @param cornerRadius Radius of the corners in pixels. Default is 20.
  * @returns HTMLDivElement containing the speech bubble.
  */
 export function generateBubble(
-    contents: string[],
+    contents: string[] | string,
     borderWidth: number = 1,
     cornerRadius: number = 20
 ): HTMLDivElement {
@@ -95,7 +95,9 @@ export function generateBubble(
         "div"
     ) as HTMLDivElement;
     dialogue.classList.add("dialogue");
-    for(const content of contents) {
+
+    const contentsArray = Array.isArray(contents)? contents : [contents];
+    for(const content of contentsArray) {
         const contentLine = document.createElement(
             "p"
         ) as HTMLParagraphElement; 

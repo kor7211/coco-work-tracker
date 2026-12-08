@@ -1,0 +1,45 @@
+
+{
+  "id": "test-dialogue_001",
+  "startNode": "start",
+  "nodes": {
+    "start": {
+      "type": "message",
+      "character": "navi",
+      "text": "こんにちは！今日はどうしたの？",
+      "next": "choice_01"
+    },
+
+    "choice_01": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "散歩に行こう",
+          "next": "walk"
+        },
+        {
+          "text": "特に用事はない",
+          "next": "nothing"
+        }
+      ]
+    },
+
+    "walk": {
+      "type": "message",
+      "character": "navi",
+      "text": "いいね！一緒に行こう！",
+      "next": "end"
+    },
+
+    "nothing": {
+      "type": "message",
+      "character": "navi",
+      "text": "そうなんだ。ゆっくりしていってね。",
+      "next": "end"
+    },
+
+    "end": {
+      "type": "end"
+    }
+  }
+}
