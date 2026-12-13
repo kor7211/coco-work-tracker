@@ -9,6 +9,7 @@ import { History } from "../models/history.ts";
 import { WorkType } from  "../models/work_type.ts";
 import { Planet } from "../components/planet.ts";
 import { getHistories, getTypes } from "../services/supabase_service.ts";
+import { Navi } from "../animations/navi.ts";
 
 // Global Variables
 let oldestRow: HTMLTableRowElement | null = null; // Row which contains oldest date.
@@ -18,7 +19,7 @@ const LIMIT = 30;
 let before: Date | null = null;
 let beforeId: bigint | null = null;
 let isLoading: boolean = false;
-let hasMore: boolean = true;
+let hasMore: boolean = false; // flase as Debug mode -> stop API connection
 
 // Query elements
 const tbody = document.getElementById("history-table-body");
@@ -196,3 +197,11 @@ for (const type_json of response) {
 
 // Load initial histories
 await loadMore();
+
+// Navi
+const navi = new Navi();
+await navi.loadAllData(); // Load necessary data
+navi.startAnimation(navi.createIdleAnimation()); // Give an Idle animation instance to navi to start annimation 
+const characterWindow = document.querySelector("#character-window") as HTMLDivElement; // Query window
+characterWindow.append(navi.svg);
+
