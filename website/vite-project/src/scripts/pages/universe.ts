@@ -19,7 +19,7 @@ const LIMIT = 30;
 let before: Date | null = null;
 let beforeId: bigint | null = null;
 let isLoading: boolean = false;
-let hasMore: boolean = false; // flase as Debug mode -> stop API connection
+let hasMore: boolean = true; // flase as Debug mode -> stop API connection
 
 // Query elements
 const tbody = document.getElementById("history-table-body");
@@ -29,7 +29,7 @@ if (!(tbody instanceof HTMLTableSectionElement)) {
 
 // Functions
 /**
- * 
+ * Load more history and generate planet to display in table.
  */
 async function loadMore() : Promise<void> {
     if (isLoading || !hasMore) return;
