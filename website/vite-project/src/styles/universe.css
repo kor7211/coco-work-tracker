@@ -32,21 +32,49 @@ main {
     grid-template-columns: 1fr 2fr 1fr;
 }
 
-#character-window {
-    display: flex;
+#left-area {
+    width: 100%;
+    height: 100%;
 
-    grid-column-start: 1;
-    grid-column-end: 1;
+    grid-row: 1;
+    grid-column: 1;
+
+    position: relative;
+}
+
+#center-area {
+    width: 100%;
+    height: 100%;
+
+    grid-row: 1;
+    grid-column: 2;
+
+    position: relative;
+}
+
+#right-area {
+    width: 100%;
+    height: 100%;
+
+    grid-row: 1;
+    grid-column: 3;
+
+    position: relative;
+}
+
+#character-window {
+    height: 60%;
+
+    position: absolute;
+    bottom: 0;
 }
 
 #navi {
-    align-self: flex-end;
-    height: 50%;
+    height: 100%;
+    width: 100%;
 }
 
 #history-table-container {
-    grid-column-start: 2;
-    grid-column-end: 2;
 }
 
 #history-table {
