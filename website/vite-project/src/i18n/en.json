@@ -12,22 +12,20 @@
     },
     "title" : {
         "home": "Coco works tracking | Home",
-        "universe": "Coco works tracking | Universe",
-        "recorder": "Coco works tracking | Recorder"
+        "universe": "Coco works tracking | Universe"
     },
     "page" : {
         "home": "Home",
-        "universe": "Explore Universe",
-        "recorder": "Make a Record"
+        "universe": "Explore Universe"
     },
     "weekday": {
-        "monday": "Monday",
-        "tuesday": "Tuesday",
-        "wednesday": "Wednesday",
-        "thursday": "Thursday",
-        "friday": "Friday",
-        "saturday": "Saturday",
-        "sunday": "Sunday"
+        "monday": "Mon",
+        "tuesday": "Tue",
+        "wednesday": "Wed",
+        "thursday": "Thu",
+        "friday": "Fri",
+        "saturday": "Sat",
+        "sunday": "Sun"
     },
     "copyright": "© 2026 Coco-K"
 }
