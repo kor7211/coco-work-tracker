@@ -4,7 +4,7 @@
 <svg
    width="715.23022"
    height="836.42834"
-   viewBox="-10 0 188.238 220.13555"
+   viewBox="0 0 188.238 220.13555"
    version="1.1"
    id="navi"
    xml:space="preserve"
@@ -25,7 +25,7 @@
      inkscape:document-units="mm"
      inkscape:zoom="0.7641029"
      inkscape:cx="246.04016"
-     inkscape:cy="466.5602"
+     inkscape:cy="467.86892"
      inkscape:window-width="2560"
      inkscape:window-height="1494"
      inkscape:window-x="-11"
@@ -34,7 +34,7 @@
      inkscape:current-layer="navi" /><defs
      id="defs1" /><g
      id="BodyAnimation"
-     transform="translate(-17.903565,-12.327682)"><g
+     transform="translate(-7.9564061,-12.327682)"><g
        id="Body"
        style="display:inline"><g
          id="ArmRightAnimation"><g
@@ -91,7 +91,7 @@
          d="m 95.636147,88.658568 c 1.235643,1.26808 1.342013,3.48718 1.167145,5.004749 0.362744,1.453055 9.925808,1.636447 10.691488,0.06641 -0.26653,-1.139945 -0.0242,-3.865556 0.96814,-5.222272 z"
          id="Neck" /></g></g><g
      id="HeadAnimation"
-     transform="translate(-17.903565,-12.327682)"><g
+     transform="translate(-7.9564061,-12.327682)"><g
        id="Head"
        style="display:inline"><path
          style="display:inline;fill:#155285;fill-opacity:1;stroke-width:0.264999;stroke-dasharray:none"
