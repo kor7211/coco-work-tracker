@@ -115,16 +115,36 @@ function addNewRow(): void {
 
     startOfOldestRow = newStart;
 
+    let isMarkerNeeded: Boolean = false; // This flag represents if this row is begining of month
+    let marker: string= "";
+
     for (let dayIndex = 0; dayIndex < 7; dayIndex++) {
         const cell = document.createElement("td");
         cell.classList.add("history-cell");
 
         const cellDate = new Date(newStart);
+        if (cellDate.getDate() === 1) {
+            isMarkerNeeded = true;
+            marker = `~${cellDate.getMonth() + 1}/1`;
+        }
         cellDate.setDate(cellDate.getDate() + dayIndex);
 
         cell.dataset.date = formatDateKey(cellDate);
 
         row.appendChild(cell);
+    }
+
+    if (isMarkerNeeded) {
+        const p = document.createElement("p");
+        p.textContent = marker;
+        p.classList.add("month-marker");
+        
+        row.append(p);
+    } else {
+        const span = document.createElement("span");
+        span.classList.add("brank-marker");
+
+        row.append(span);
     }
 
     oldestRow = row;
