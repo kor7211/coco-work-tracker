@@ -10,6 +10,7 @@ import { WorkType } from  "../models/work_type.ts";
 import { Planet } from "../components/planet.ts";
 import { getHistories, getTypes } from "../services/supabase_service.ts";
 import { Navi } from "../animations/navi.ts";
+import { generateBubble } from "../components/speech_bubble.ts";
 
 // Global Variables
 let oldestRow: HTMLTableRowElement | null = null; // Row which contains oldest date.
@@ -225,3 +226,11 @@ navi.startAnimation(navi.createIdleAnimation()); // Give an Idle animation insta
 const characterWindow = document.querySelector("#character-window") as HTMLDivElement; // Query window
 characterWindow.append(navi.svg);
 
+// Speech bubble
+const speechWindow: HTMLDivElement = document.getElementById("speech-window") as HTMLDivElement;
+const testDialogue = [
+    "This is test dialogue. First line is long like this.",
+    "Second line can be in same bubble."
+];
+const testBubble = generateBubble(testDialogue, 3, 50);
+speechWindow.append(testBubble);
