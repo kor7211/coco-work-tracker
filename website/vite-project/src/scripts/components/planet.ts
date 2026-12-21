@@ -10,7 +10,7 @@ export class Planet {
         planet.classList.add("planet");
 
         // Visual of planet
-        const visual = this.getVisual();
+        const visual = this.getVisual(history);
 
         //Add component to planet
         planet.append(
@@ -23,10 +23,11 @@ export class Planet {
     /**
      * Create and return svg element.
      * Instantiate new Planet class to control svg animation. 
+     * @param history register history data.
      * @param option 
      * @returns svg
      */
-    private static getVisual(option: Record<string, any> = {}): SVGSVGElement {
+    private static getVisual(history: History, option: Record<string, any> = {}): SVGSVGElement {
         const SVG_NS = "http://www.w3.org/2000/svg";
         
         // Create option
@@ -91,6 +92,7 @@ export class Planet {
 
         // Instantiate Planet
         new Planet(
+            history,
             validatedOption.seed,
             validatedOption.core.radius,
             validatedOption.light.amount,
@@ -128,6 +130,7 @@ export class Planet {
         return options;
     }
 
+    private history: History;
     private sectionAmount: number;
     private path: SVGPathElement; // Pranetary light
     private animationInstance: number | false = false;
@@ -138,6 +141,7 @@ export class Planet {
     private lightMinRadius: number;
     private lightMaxRadius: number;
     private constructor(
+        history: History,
         seed: number,
         coreRadius: number,
         sectionAmount: number,
@@ -145,6 +149,7 @@ export class Planet {
         lightMaxRadius: number,
         pathElement: SVGPathElement,
     ) {
+        this.history = history;
         this.masterSeed = seed;
         this.coreRudius = coreRadius;
         this.sectionAmount = sectionAmount;
@@ -156,6 +161,26 @@ export class Planet {
 
         this.drow();
         this.startAnimation();
+    }
+
+    /**
+     * Find planet from _planets and return its history data.
+     * @param planet 
+     * @returns History object or null if planet not fond in the list.
+     */
+    public static getHistoryFromPlanet(planet: Planet): History | null {
+        const detectedPlanet: Planet | undefined = this._planets.find(v => v === planet);
+        return detectedPlanet === undefined 
+            ? null
+            : detectedPlanet.getHistory();
+    }
+
+    /**
+     * 
+     * @returns Set history object to this planet object.
+     */
+    public getHistory(): History {
+        return this.history;
     }
 
     private animate  = (): void => {
