@@ -119,6 +119,14 @@ main {
     min-height: 0;
     height: 100%;
 
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 10%,
+        black 90%,
+        transparent 100%
+    );
+
     scrollbar-width: none;
     overflow-y: scroll;
 }
