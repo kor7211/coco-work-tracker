@@ -4,20 +4,20 @@ import { WorkType } from "../models/work_type.ts";
 export class Planet {
     private static _planets: Planet[] = []; // Collection of Planet instance to control state 
 
-    public static generatePlanetFromHistory(history: History): HTMLDivElement {
+    public static generatePlanetFromHistory(history: History): [HTMLDivElement, Planet] {
         // Base planet element
-        const planet = document.createElement("div");
-        planet.classList.add("planet");
+        const planetContainer = document.createElement("div");
+        planetContainer.classList.add("planet");
 
         // Visual of planet
-        const visual = this.getVisual(history);
+        const [visual, planet] = this.getVisual(history);
 
         //Add component to planet
-        planet.append(
+        planetContainer.append(
             visual
         );
 
-        return planet;
+        return [planetContainer, planet];
     }
 
     /**
@@ -25,9 +25,9 @@ export class Planet {
      * Instantiate new Planet class to control svg animation. 
      * @param history register history data.
      * @param option 
-     * @returns svg
+     * @returns svg, Planet instance
      */
-    private static getVisual(history: History, option: Record<string, any> = {}): SVGSVGElement {
+    private static getVisual(history: History, option: Record<string, any> = {}): [SVGSVGElement, Planet] {
         const SVG_NS = "http://www.w3.org/2000/svg";
         
         // Create option
@@ -91,7 +91,7 @@ export class Planet {
         );
 
         // Instantiate Planet
-        new Planet(
+        const planet = new Planet(
             history,
             validatedOption.seed,
             validatedOption.core.radius,
@@ -101,7 +101,7 @@ export class Planet {
             path
         );
 
-        return svg;
+        return [svg, planet];
     }
 
     /**

@@ -62,7 +62,7 @@ async function loadMore() : Promise<void> {
  * @returns 
  */
 function addPlanet(history: History): void {
-    const planet = Planet.generatePlanetFromHistory(history);
+    const [planetDiv, planet] = Planet.generatePlanetFromHistory(history);
 
     let counter = 100;
 
@@ -86,7 +86,12 @@ function addPlanet(history: History): void {
 
     for (const cell of cells) {
         if (cell.dataset.date === targetDate) {
-            cell.append(planet);
+            cell.append(planetDiv);
+
+            cell.addEventListener("click", ()=> {
+                console.log(Planet.getHistoryFromPlanet(planet));
+            })
+
             return;
         }
     }
