@@ -89,7 +89,13 @@ function addPlanet(history: History): void {
             cell.append(planetDiv);
 
             cell.addEventListener("click", ()=> {
-                console.log(Planet.getHistoryFromPlanet(planet));
+                const history: History | null = Planet.getHistoryFromPlanet(planet);
+
+                if (history) {
+                    onClickPlanet(history);
+                } else if (history === null) {
+                    console.error("null history detected");
+                }
             })
 
             return;
@@ -97,6 +103,16 @@ function addPlanet(history: History): void {
     }
 
     console.error("Planet could not be appended.");
+}
+
+function onClickPlanet(history: History) {
+    const bubble = generateBubble(
+        {
+            en: history.titles.en,
+            ja: history.titles.ja
+        }
+    );
+    speechWindow.replaceChildren(bubble);
 }
 
 /**
@@ -157,6 +173,11 @@ function addNewRow(): void {
     tbody?.appendChild(row);
 }
 
+/**
+ * Format given Date object to string style.
+ * @param date Date object
+ * @returns yyyy-mm-dd formatted string
+ */
 function formatDateKey(date: Date): string {
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -192,7 +213,6 @@ function getStartOfWeek(dateInWeek: Date): Date {
 
     return startOfWeek;
 }
-
 
 // Obserb element intersection to load more.
 const observer = new IntersectionObserver(entries => {

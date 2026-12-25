@@ -1,14 +1,19 @@
+import { registerLanguageChangeCallback, getCurrentLanguage } from "../core/language_manager";
+
 const SVG_NS = "http://www.w3.org/2000/svg"; // SVG namespace.
 type direction = 0 | 90 | 180 | 270; // Direction of the edge or corner. 0 is top, 90 is right, 180 is bottom, 270 is left.
 /**
  * Generates a speech bubble element with the given contents.
- * @param contents Array of strings or string to be displayed in the speech bubble. 
+ * @param contents Array of strings or string to be displayed in the speech bubble for each lanuage ja and en. In case of lacking one of those, use another one as all lanuage and trigger console warn.
  * @param strokeWidth Width of the stroke in pixels. Default is 1.
  * @param cornerRadius Radius of the corners in pixels. Default is 20.
  * @returns HTMLDivElement containing the speech bubble.
  */
 export function generateBubble(
-    contents: string[] | string,
+    contents: {
+        en: string[] | string,
+        ja: string[] | string
+    } | string[] | string,
     strokeWidth: number = 1,
     cornerRadius: number = 20,
 ): HTMLDivElement {
@@ -95,17 +100,38 @@ export function generateBubble(
     ) as HTMLDivElement;
     dialogue.classList.add("dialogue");
 
-    const contentsArray = Array.isArray(contents)? contents : [contents];
-    for(const content of contentsArray) {
-        const contentLine = document.createElement(
-            "p"
-        ) as HTMLParagraphElement; 
-        contentLine.textContent = content;
-        contentLine.classList.add("dialogue-content");
-
-        dialogue.append(contentLine);
+    let contentsArrayJa: string[] = [] as string[];
+    let contentsArrayEn: string[] = [] as string[];
+    if (typeof(contents) === "string" || 
+    Array.isArray(contents)) {
+        console.warn("Lack of contents for ja | en.");
+        contentsArrayEn = Array.isArray(contents)? contents : [contents];
+        contentsArrayJa = Array.isArray(contents)? contents : [contents];
+    } else {
+        contentsArrayJa = Array.isArray(contents.ja)? contents.ja : [contents.ja];
+        contentsArrayEn = Array.isArray(contents.en)? contents.en : [contents.en];
     }
-    
+
+    const currentLang = getCurrentLanguage(); //"en" or "ja"
+
+    function updateContent(contentArray: string[]) {
+        dialogue.replaceChildren();
+        for(const content of contentArray) {
+            const contentLine = document.createElement(
+                "p"
+            ) as HTMLParagraphElement; 
+            contentLine.textContent = content;
+            contentLine.classList.add("dialogue-content");
+
+            dialogue.append(contentLine);
+        }
+    }
+
+    updateContent(currentLang === "ja"? contentsArrayJa : contentsArrayEn);
+    registerLanguageChangeCallback((lang) => {
+        updateContent(lang === "ja"? contentsArrayJa : contentsArrayEn);
+    })
+
     container.append(
         background,
         dialogue
