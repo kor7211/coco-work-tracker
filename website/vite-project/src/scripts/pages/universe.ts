@@ -7,7 +7,7 @@ import "../components/i18n_setter.ts";
 import "../components/i18n_button.ts";
 import { History } from "../models/history.ts";
 import { WorkType } from  "../models/work_type.ts";
-import { Planet } from "../components/planet.ts";
+import { Planet, type Option } from "../components/planet.ts";
 import { getHistories, getTypes } from "../services/supabase_service.ts";
 import { Navi } from "../animations/navi.ts";
 import { generateBubble } from "../components/speech_bubble.ts";
@@ -23,7 +23,7 @@ let beforeId: bigint | null = null;
 let isLoading: boolean = false;
 let hasMore: boolean = true; // flase as Debug mode -> stop API connection
 
-const SVG_NS = "http://www.w3.org/2000/svg"; // SVG namespace.
+const TWELVE_HOURS = 60 * 12; // 12 hours in mins
 
 // Query elements
 const tbody = document.getElementById("history-table-body");
@@ -65,7 +65,20 @@ async function loadMore() : Promise<void> {
  * @returns 
  */
 function addPlanet(history: History): void {
-    const [planetDiv, planet] = Planet.generatePlanetFromHistory(history);
+    const maxRadius = 15
+    const radius = Math.min(50, Math.round((history.duration_minutes - history.break_minutes) / TWELVE_HOURS * maxRadius)); // 0 - maxRadius | actual duration per 12hours
+    const option = {
+        core: {
+            radius: radius,
+            color: `hsl(0, 0%, ${100 - ((maxRadius - radius) * 4)}%)`
+        },
+        light: {
+            minRadius: Math.min(radius + 10, 50),
+            maxRadius: Math.min(radius + 20, 50),
+            color: `hsl(0, 0%, ${100 - ((maxRadius - radius) * 3)}%)`
+        }
+    } as Option;
+    const [planetDiv, planet] = Planet.generatePlanet(history, option);
 
     let counter = 100;
 
@@ -302,7 +315,6 @@ function onLangUpdated(history: History, lang: string): void {
         }
     }
 } 
-const MAX_MINUTES = 60 * 12; // 12 hours
 function setDuration(minutes: number) {
     const durationEl = detailContainer.querySelector('#duration');
     if (durationEl === null) {
@@ -312,7 +324,7 @@ function setDuration(minutes: number) {
         durationEl.textContent = `${hour}h`;
     }
     
-    const percent = Math.min(Math.round(minutes / MAX_MINUTES * 100), 100); // max 100%
+    const percent = Math.min(Math.round(minutes / TWELVE_HOURS * 100), 100); // max 100%
     const bar = detailContainer.querySelector('#duration-bar');
     if (bar === null) {
         console.error("element not found: duration-bar");
@@ -328,7 +340,7 @@ function setBreak(minutes: number) {
         const hour = Math.round(minutes / 6) / 10;
         breakEl.textContent = `${hour}h`;
     }
-    const percent = Math.min(Math.round(minutes / MAX_MINUTES * 100), 100); // max 100%
+    const percent = Math.min(Math.round(minutes / TWELVE_HOURS * 100), 100); // max 100%
     const bar = detailContainer.querySelector('#break-bar');
     if (bar === null) {
         console.error("element not found: break-bar");
