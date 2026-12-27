@@ -285,6 +285,8 @@ function setPlanetDetail(history: History): void {
     setDuration(durationMinutes);
     const breakMinutes = history.break_minutes;
     setBreak(breakMinutes);
+
+    setImages(history.images);
     
     onLangUpdated(currentHistory, currentLang);
 }
@@ -347,6 +349,41 @@ function setBreak(minutes: number) {
         return;
     }
     bar.setAttribute("width", percent.toString());
+}
+function setImages(imagesUrl: string[]): void {
+    const imageContainer = detailContainer.querySelector('#image-container');
+    if (imageContainer === null) {
+        console.error("element not found: image-container");
+        return;
+    }
+
+    imageContainer.replaceChildren();
+    for (const url of imagesUrl) {
+        const img = document.createElement("img") as HTMLImageElement;
+        img.setAttribute(
+            "src",
+            url
+        );
+        img.setAttribute(
+            "alt",
+            "Image attached history"
+        );
+        img.classList.add("history-image");
+        imageContainer.append(img);
+    }
+
+    // reset classes
+    imageContainer.classList.remove("multi");
+    imageContainer.classList.remove("single");
+    imageContainer.classList.remove("empty");
+    
+    if (imagesUrl.length > 1) {
+        imageContainer.classList.add("multi");
+    } else if (imagesUrl.length == 1) {
+        imageContainer.classList.add("single");
+    } else {
+        imageContainer.classList.add("empty");
+    }
 }
 
 
