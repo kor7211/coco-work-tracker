@@ -14,7 +14,8 @@ export default defineConfig({
         rollupOptions: {
             input: {
                 home: resolve(rootDir, "index.html"),
-                universe: resolve(rootDir, "universe.html")
+                universe: resolve(rootDir, "universe.html"),
+                gallery: resolve(rootDir, "gallery.html")
             }
         }
     }
