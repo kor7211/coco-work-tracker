@@ -357,6 +357,15 @@ registerLanguageChangeCallback((lang) => {
         onLangUpdated(currentHistory, lang);
     }
 });
+// Add event listner to back to display planets
+const backArrow = detailContainer.querySelector('#back-arrow-container');
+if (backArrow) {
+    backArrow.addEventListener("click", ()=> {
+        displayHistoryTable();
+    })
+} else {
+    console.error("element not found: back-arrow-container");
+}
 
 // Navi
 const navi = new Navi();

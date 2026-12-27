@@ -177,6 +177,29 @@ main {
     border: 5px solid var(--secondary-color);
     border-radius: 50px;
     background-color: var(--background-shade);
+
+    position: relative;
+}
+
+#detail>#back-arrow-container {
+    position: absolute;
+    bottom: 0px;
+    right: -30px;
+    
+    cursor: pointer;
+    z-index: 50;
+
+    height: 50px;
+    width: 50px;
+    padding: 5px;
+}
+
+#back-arrow {
+    height: 100%;
+    width: 100%;
+
+    transform: rotate(-45deg);
+    fill: var(--accent-color);
 }
 
 #work-type-container {
