@@ -1,37 +1,34 @@
 import { History } from "../models/history.ts";
-import { WorkType } from "../models/work_type.ts";
+
+export interface Option {
+    seed?: number, // Seed for random values. Same seed generate same planet. 0 to 99.
+    core?: { // Core settings
+        radius?: number, // Core's radius. 0 to 50.
+        color?: string, // Color in hsl
+    },
+    light?: { // Planetary light settings
+        amount?: number, // Amount of light needles
+        minRadius?: number, // Minimum height of light radius. 0 to 50. Higher than core radius. 
+        maxRadius?: number, // Minimum height of light radius. 0 to 50. Higher than core radius. Heigher than min radius.
+        color?: string, // Color in hsl
+    }
+}
 
 export class Planet {
     private static _planets: Planet[] = []; // Collection of Planet instance to control state 
-
-    public static generatePlanetFromHistory(history: History): [HTMLDivElement, Planet] {
-        // Base planet element
-        const planetContainer = document.createElement("div");
-        planetContainer.classList.add("planet");
-
-        // Visual of planet
-        const [visual, planet] = this.getVisual(history);
-
-        //Add component to planet
-        planetContainer.append(
-            visual
-        );
-
-        return [planetContainer, planet];
-    }
 
     /**
      * Create and return svg element.
      * Instantiate new Planet class to control svg animation. 
      * @param history register history data.
-     * @param option 
+     * @param option Additoinal param. Option of planet visual. Merged with default option to be used.
      * @returns svg, Planet instance
      */
-    private static getVisual(history: History, option: Record<string, any> = {}): [SVGSVGElement, Planet] {
+    public static generatePlanet(history: History, option: Option = {}): [HTMLDivElement, Planet] {
         const SVG_NS = "http://www.w3.org/2000/svg";
         
         // Create option
-        const defaultOption: Record<string, any> = {
+        const defaultOption: Option = {
             seed: randint(0, 100), // Seed for random values. Same seed generate same planet. 0 to 99.
             core: { // Core settings
                 radius: 5, // Core's radius. 0 to 50.
@@ -44,7 +41,7 @@ export class Planet {
                 color: "hsl(0, 0%, 96%)", // Color in hsl
             }
         };
-        const mergedOption = {
+        const mergedOption: Option = {
             ...defaultOption,
             ...option,
             core: {
@@ -101,7 +98,13 @@ export class Planet {
             path
         );
 
-        return [svg, planet];
+        // Base planet element
+        const planetContainer = document.createElement("div");
+        planetContainer.classList.add("planet");
+
+        planetContainer.append(svg);
+
+        return [planetContainer, planet];
     }
 
     /**
