@@ -12,11 +12,13 @@
     },
     "title" : {
         "home": "Coco works tracking | Home",
-        "universe": "Coco works tracking | Universe"
+        "universe": "Coco works tracking | Universe",
+        "gallery": "Coco works tracking | Gallery"
     },
     "page" : {
         "home": "Home",
-        "universe": "Explore Universe"
+        "universe": "Universe",
+        "gallery": "Gallery"
     },
     "weekday": {
         "monday": "Mon",
