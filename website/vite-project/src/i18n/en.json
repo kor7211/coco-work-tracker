@@ -27,5 +27,9 @@
         "saturday": "Sat",
         "sunday": "Sun"
     },
+    "history": {
+        "duration": "Duration",
+        "break": "Break"
+    },
     "copyright": "© 2026 Coco-K"
 }

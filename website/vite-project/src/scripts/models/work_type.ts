@@ -4,28 +4,28 @@ export class WorkType {
     public id: bigint;
     public names: {
         en: string;
-        jn: string;
+        ja: string;
     }
     public descriptions: {
         en: string;
-        jn: string;
+        ja: string;
     }
 
     public constructor(
         id: bigint,
         nameEn: string,
-        nameJn: string,
+        nameJa: string,
         descriptionEn: string,
-        descriptionJn: string,
+        descriptionJa: string,
     ) {
         this.id = id;
         this.names = {
             en: nameEn,
-            jn: nameJn
+            ja: nameJa
         };
         this.descriptions = {
             en: descriptionEn,
-            jn: descriptionJn
+            ja: descriptionJa
         };
 
         WorkType._workTypes.push(this);
@@ -35,9 +35,9 @@ export class WorkType {
         return new WorkType(
             BigInt(json.id),
             json.work_type_names.en,
-            json.work_type_names.jn,
+            json.work_type_names.ja,
             json.work_type_descriptions.en,
-            json.work_type_descriptions.jn
+            json.work_type_descriptions.ja
         );
     }
 

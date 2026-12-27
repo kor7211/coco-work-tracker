@@ -11,6 +11,7 @@ import { Planet } from "../components/planet.ts";
 import { getHistories, getTypes } from "../services/supabase_service.ts";
 import { Navi } from "../animations/navi.ts";
 import { generateBubble } from "../components/speech_bubble.ts";
+import { getCurrentLanguage, registerLanguageChangeCallback } from "../core/language_manager.ts";
 
 // Global Variables
 let oldestRow: HTMLTableRowElement | null = null; // Row which contains oldest date.
@@ -21,6 +22,8 @@ let before: Date | null = null;
 let beforeId: bigint | null = null;
 let isLoading: boolean = false;
 let hasMore: boolean = true; // flase as Debug mode -> stop API connection
+
+const SVG_NS = "http://www.w3.org/2000/svg"; // SVG namespace.
 
 // Query elements
 const tbody = document.getElementById("history-table-body");
@@ -106,13 +109,15 @@ function addPlanet(history: History): void {
 }
 
 function onClickPlanet(history: History) {
-    const bubble = generateBubble(
-        {
-            en: history.titles.en,
-            ja: history.titles.ja
-        }
-    );
-    speechWindow.replaceChildren(bubble);
+    // const bubble = generateBubble(
+    //     {
+    //         en: history.titles.en,
+    //         ja: history.titles.ja
+    //     }
+    // );
+    // speechWindow.replaceChildren(bubble);
+    setPlanetDetail(history);
+    displayPlanetDetail();
 }
 
 /**
@@ -229,6 +234,108 @@ function updateObserverTarget(element: HTMLElement): void {
     observer.observe(element);
 }
 
+const historyTableContainerOrNull = document.getElementById('history-table-container');
+if (historyTableContainerOrNull === null) {
+    console.error("necessary element not found: history-table-container");
+}
+const historyTableContainer = historyTableContainerOrNull as HTMLDivElement;
+const detailContainerOrNull = document.getElementById('planet-detail-container');
+if (detailContainerOrNull === null) {
+    console.error("necessary element not found: planet-detail-container");
+}
+const detailContainer = detailContainerOrNull as HTMLDivElement;
+/**
+ * Display history table in center area and hide detail container.
+ */
+function displayHistoryTable(): void {
+    historyTableContainer.classList.remove("hidden");
+    detailContainer.classList.add("hidden");
+}
+/**
+ * Display planet detail in center area and hide history table.
+ */
+function displayPlanetDetail(): void {
+    historyTableContainer.classList.add("hidden");
+    detailContainer.classList.remove("hidden");
+}
+let currentHistory: History | null = null;
+/**
+ * Set propaty of history to detail container.
+ * Better called before displayed.
+ * @param history History object of target planet.
+ */
+function setPlanetDetail(history: History): void {
+    currentHistory = history;
+    const currentLang = getCurrentLanguage(); //"en" or "ja"
+
+    const durationMinutes = history.duration_minutes;
+    setDuration(durationMinutes);
+    const breakMinutes = history.break_minutes;
+    setBreak(breakMinutes);
+    
+    onLangUpdated(currentHistory, currentLang);
+}
+function onLangUpdated(history: History, lang: string): void {
+    if (lang !== "en" && lang !== "ja") {
+        console.error(`invalid lang deteceted: ${lang}`);
+        return;
+    }
+    const workTypeObj = WorkType.getWorkType(history.type_id);
+    if (workTypeObj === undefined) {
+        console.warn(`Work type not found: ${history.type_id}`);
+    }
+    const workType = workTypeObj? lang === "ja"? workTypeObj.names.ja: workTypeObj.names.en : ""; // If work type not found, empty will be displayed.
+
+    const title = lang === "ja"? history.titles.ja : history.titles.en;
+    const comment = lang === "ja"? history.comments.ja : history.comments.en;
+    const elementMap: Record<string, string> = {
+        "work-type": workType,
+        "title": title,
+        "comment": comment
+    }
+    for (const [elId, content] of Object.entries(elementMap)) {
+        const el = detailContainer.querySelector("#" + elId);
+        if (el === null) {
+            console.error(`element not found: ${elId}`);
+        } else {
+            el.textContent = content;
+        }
+    }
+} 
+const MAX_MINUTES = 60 * 12; // 12 hours
+function setDuration(minutes: number) {
+    const durationEl = detailContainer.querySelector('#duration');
+    if (durationEl === null) {
+        console.error("element not found: duration");
+    } else {
+        const hour = Math.round(minutes / 6) / 10;
+        durationEl.textContent = `${hour}h`;
+    }
+    
+    const percent = Math.min(Math.round(minutes / MAX_MINUTES * 100), 100); // max 100%
+    const bar = detailContainer.querySelector('#duration-bar');
+    if (bar === null) {
+        console.error("element not found: duration-bar");
+        return;
+    }
+    bar.setAttribute("width", percent.toString());
+}
+function setBreak(minutes: number) {
+    const breakEl = detailContainer.querySelector('#break');
+    if (breakEl === null) {
+        console.error("element not found: break");
+    } else {
+        const hour = Math.round(minutes / 6) / 10;
+        breakEl.textContent = `${hour}h`;
+    }
+    const percent = Math.min(Math.round(minutes / MAX_MINUTES * 100), 100); // max 100%
+    const bar = detailContainer.querySelector('#break-bar');
+    if (bar === null) {
+        console.error("element not found: break-bar");
+        return;
+    }
+    bar.setAttribute("width", percent.toString());
+}
 
 
 
@@ -243,6 +350,13 @@ for (const type_json of response) {
 
 // Load initial histories
 await loadMore();
+
+// Regist detail call back
+registerLanguageChangeCallback((lang) => {
+    if (currentHistory !== null) {
+        onLangUpdated(currentHistory, lang);
+    }
+});
 
 // Navi
 const navi = new Navi();

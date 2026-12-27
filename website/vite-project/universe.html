@@ -47,6 +47,31 @@
                     </tbody>
                 </table>
             </div>
+
+            <div class="hidden" id="planet-detail-container">
+                <div id="detail">
+                    <header id="work-type-container">
+                        <h2 id="work-type"></h2>
+                    </header>
+                    <div id="image-container"></div>
+                    <div id="duration-container">
+                        <span data-i18n="history.duration"></span>
+                        <svg viewBox="0 0 100 5">
+                            <rect id="duration-bar" x="0" y="0" height="5"/>
+                        </svg>
+                        <p id="duration"></p>
+                        <span data-i18n="history.break"></span>
+                        <svg viewBox="0 0 100 5">
+                            <rect id="break-bar" x="0" y="0" height="5" />
+                        </svg>
+                        <p id="break"></p>
+                    </div>
+                    <div id="description-container">
+                        <h3 id="title"></h3>
+                        <p id="comment"></p>
+                    </div>
+                </div>
+            </div>
         </div>
         <div id="right-area"></div>
     </main>

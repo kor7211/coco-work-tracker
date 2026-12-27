@@ -89,6 +89,10 @@ main {
     width: 100%;
 }
 
+#history-table-container.hidden {
+    display: none;
+}
+
 #history-table {
     width: 100%;
     height: 100%;
@@ -151,4 +155,67 @@ main {
 
 .brank-marker {
     width: 10%;
+}
+
+#planet-detail-container {
+    width: 100%;
+    height: 100%;
+}
+
+#planet-detail-container.hidden {
+    display: none;
+}
+
+#detail {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 0 5px 0 5px;
+    border: 5px solid var(--secondary-color);
+    border-radius: 50px;
+    background-color: var(--background-shade);
+}
+
+#work-type-container {
+    color: var(--main-text-on-background);
+}
+
+#work-type {
+    justify-self: center;
+    font-size: large;
+}
+
+#duration-container {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    grid-template-columns: auto 1fr auto;
+
+    column-gap: 5px;
+
+    color: var(--sub-text-on-background);
+}
+
+#duration-bar {
+    fill: var(--primary-color);
+}
+
+#break-bar {
+    fill: var(--secondary-color);
+}
+
+#description-container {
+    height: 100%;
+}
+
+#title {
+    color: var(--main-text-on-background);
+    justify-self: center;
+    font-size: larger;
+}
+
+#comment {
+    color: var(--sub-text-on-background);
 }
