@@ -16,6 +16,7 @@ export class History {
     public started: Date;
     public uploaded: Date;
     public timezone: string; 
+    public images: string[];
 
     public constructor(
         id: bigint,
@@ -28,7 +29,8 @@ export class History {
         break_minutes: number,
         started: Date,
         uploaded: Date,
-        timezone: string
+        timezone: string,
+        images: string[]
     ) {
         this.id = id;
         this.titles = {
@@ -45,12 +47,12 @@ export class History {
         this.started = started;
         this.uploaded = uploaded;
         this.timezone = timezone;
+        this.images = images;
 
         History._histories.push(this);
     };
 
     public static fromJson(json: any): History {
-
         return new History(
             BigInt(json.id),
             json.titles.en,
@@ -62,7 +64,8 @@ export class History {
             json.break_minutes,
             new Date(json.started),
             new Date(json.uploaded),
-            json.timezone
+            json.timezone,
+            json.images
         );
     }
 
