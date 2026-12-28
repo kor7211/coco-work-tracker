@@ -4,6 +4,7 @@ import "../core/language_manager.ts"
 import "../components/font-setter.ts";
 import "../components/i18n_setter.ts";
 import "../components/i18n_button.ts";
+import "../components/logo.ts";
 
 import { Navi } from "../animations/navi.ts";
 import { generateBubble } from "../components/speech_bubble.ts";

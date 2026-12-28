@@ -5,6 +5,8 @@ import "../../styles/universe.css";
 import "../components/font-setter.ts";
 import "../components/i18n_setter.ts";
 import "../components/i18n_button.ts";
+import "../components/logo.ts";
+
 import { History } from "../models/history.ts";
 import { WorkType } from  "../models/work_type.ts";
 import { Planet, type Option } from "../components/planet.ts";
