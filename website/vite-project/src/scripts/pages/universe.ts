@@ -115,7 +115,12 @@ function addPlanet(history: History): void {
                 } else if (history === null) {
                     console.error("null history detected");
                 }
-            })
+            });
+
+            const tag = document.createElement("p");
+            tag.classList.add("day-tag");
+            tag.textContent = targetDate;
+            cell.append(tag);
 
             return;
         }

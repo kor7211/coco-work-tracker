@@ -175,6 +175,24 @@ footer {
     transform: scale(1);
 }
 
+.day-tag {
+    display: none;
+    z-index: 0;
+}
+
+.history-cell:hover .day-tag {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    color: var(--gray-very-light);
+    background-color: var(--gray-midium);
+    border-radius: 50px;
+    font-family: var(--ui-font);
+    font-weight: 400;
+    font-size: small;
+    padding: 3px;
+}
+
 .history-row {
     height: 100%;
     position: relative;
