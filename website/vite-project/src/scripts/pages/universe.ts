@@ -105,6 +105,7 @@ function addPlanet(history: History): void {
     for (const cell of cells) {
         if (cell.dataset.date === targetDate) {
             cell.append(planetDiv);
+            cell.classList.remove("empty");
 
             cell.addEventListener("click", ()=> {
                 const history: History | null = Planet.getHistoryFromPlanet(planet);
@@ -162,7 +163,7 @@ function addNewRow(): void {
 
     for (let dayIndex = 0; dayIndex < 7; dayIndex++) {
         const cell = document.createElement("td");
-        cell.classList.add("history-cell");
+        cell.classList.add("history-cell", "empty");
 
         const cellDate = new Date(newStart);
         if (cellDate.getDate() === 1) {
