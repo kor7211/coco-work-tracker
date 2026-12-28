@@ -446,8 +446,8 @@ characterWindow.append(navi.svg);
 // Speech bubble
 const speechWindow: HTMLDivElement = document.getElementById("speech-window") as HTMLDivElement;
 const testDialogue = [
-    "This is test dialogue. First line is long like this.",
-    "Second line can be in same bubble."
+    "Hello!",
+    "Click a star!"
 ];
 const testBubble = generateBubble(testDialogue, 3, 50);
 speechWindow.append(testBubble);
