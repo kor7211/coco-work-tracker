@@ -103,19 +103,19 @@ footer {
 }
 
 #days {
-    display: flex;
-    justify-content: space-around;
+    display: grid;
+    grid-template-columns: 14fr 14fr 14fr 14fr 14fr 14fr 14fr 10fr;
+    grid-auto-flow: row;
 }
 
 .day {
-    width: 14.285%;
     padding: 0;
+    margin: 0 10px 0 10px;
     font-family: var(--ui-font);
     color: var(--sub-text-on-background);
-}
 
-#brank-day {
-    width: 10%;
+    background-color: var(--background-shade);
+    border-radius: 15px;
 }
 
 #history-table-body {
@@ -136,14 +136,15 @@ footer {
 }
 
 .history-cell {
-    width: 14.285%;
+    width: 100%;
     padding: 0;
 }
 
 .history-row {
     position: relative;
-    display: flex;
-    justify-content: space-around;
+    display: grid;
+    grid-template-columns: 14fr 14fr 14fr 14fr 14fr 14fr 14fr 10fr;
+    grid-auto-flow: row;
 }
 
 .month-marker {
