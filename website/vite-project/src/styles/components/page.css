@@ -33,12 +33,22 @@ body>header {
     align-self: center;
 }
 
-.logo-container:not(:hover) .logo.sub {
-    display: none;
+.logo.sub {
+    opacity: 0;
+    max-width: 0;
+    overflow: hidden;
+    visibility: hidden;
+
+    transition:
+        max-width 0.3s ease,
+        opacity 0.2s ease,
+        visibility 0.3s;
 }
 
-.logo-container:hover .logo {
-    display: inline;
+.logo-container:hover .logo.sub {
+    opacity: 1;
+    max-width: 200px;
+    visibility: visible;
 }
 
 body>header>button.i18n-button {
