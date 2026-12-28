@@ -249,6 +249,11 @@ function updateObserverTarget(element: HTMLElement): void {
     observer.observe(element);
 }
 
+const loaderContainerOrNull = document.getElementById('loader-container');
+if (loaderContainerOrNull === null) {
+    console.error("necessary element not found: loader-container");
+}
+const loaderContainer = loaderContainerOrNull as HTMLDivElement;
 const historyTableContainerOrNull = document.getElementById('history-table-container');
 if (historyTableContainerOrNull === null) {
     console.error("necessary element not found: history-table-container");
@@ -262,7 +267,16 @@ const detailContainer = detailContainerOrNull as HTMLDivElement;
 /**
  * Display history table in center area and hide detail container.
  */
+function displayLoader(): void {
+    loaderContainer.classList.remove("hidden");
+    historyTableContainer.classList.add("hidden");
+    detailContainer.classList.add("hidden");
+}
+/**
+ * Display history table in center area and hide detail container.
+ */
 function displayHistoryTable(): void {
+    loaderContainer.classList.add("hidden");
     historyTableContainer.classList.remove("hidden");
     detailContainer.classList.add("hidden");
 }
@@ -270,6 +284,7 @@ function displayHistoryTable(): void {
  * Display planet detail in center area and hide history table.
  */
 function displayPlanetDetail(): void {
+    loaderContainer.classList.add("hidden");
     historyTableContainer.classList.add("hidden");
     detailContainer.classList.remove("hidden");
 }
@@ -392,6 +407,8 @@ function setImages(imagesUrl: string[]): void {
 
 
 // Initialize
+// Display loader
+displayLoader();
 
 // Load work types
 const response = await getTypes();
@@ -433,3 +450,6 @@ const testDialogue = [
 ];
 const testBubble = generateBubble(testDialogue, 3, 50);
 speechWindow.append(testBubble);
+
+// Display history
+displayHistoryTable();

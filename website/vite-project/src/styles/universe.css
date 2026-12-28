@@ -157,6 +157,32 @@ footer {
     width: 10%;
 }
 
+#loader-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+#loader-container.hidden {
+    display: none;
+}
+
+#loader {
+    fill: white;
+
+    animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
 #planet-detail-container {
     width: 100%;
     height: 100%;
