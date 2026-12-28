@@ -51,3 +51,12 @@ body>header>button.i18n-button {
     /* Position */
     margin-left: auto;
 }
+
+footer {
+    display: flex;
+    justify-content: center;
+}
+
+.copyright {
+    color: var(--title-on-background);
+}
