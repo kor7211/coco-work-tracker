@@ -10,6 +10,36 @@ body>header {
     align-items: center;
 }
 
+.logo-container {
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+#logo {
+    font-family: var(--ui-font);
+    font-weight: 900;
+    color: var(--title-on-background);
+    height: 45px;
+    padding: 0 10px 0 10px;
+
+    display: flex;
+
+    border: 4px solid var(--title-on-background);
+    border-radius: 50px;
+}
+
+.logo {
+    align-self: center;
+}
+
+.logo-container:not(:hover) .logo.sub {
+    display: none;
+}
+
+.logo-container:hover .logo {
+    display: inline;
+}
+
 body>header>button.i18n-button {
     /* Visual */
     background-color: transparent;
