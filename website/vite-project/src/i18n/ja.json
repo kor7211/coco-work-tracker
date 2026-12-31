@@ -1,5 +1,35 @@
 {
+    "site" : {
+        "name": "CocoWorkTracker"
+    },
+    "language": {
+        "en": "英語",
+        "ja": "日本語"
+    },
+    "author" : {
+        "name" : "Coco-K",
+        "git" : ""
+    },
     "title" : {
-        "home": "ココの作業作品追跡 | ホーム"
-    }
+        "home": "Coco works tracking | ホーム",
+        "universe": "Coco works tracking | ユニバース"
+    },
+    "page" : {
+        "home": "ホーム",
+        "universe": "ユニバース"
+    },
+    "weekday": {
+        "monday": "月",
+        "tuesday": "火",
+        "wednesday": "水",
+        "thursday": "木",
+        "friday": "金",
+        "saturday": "土",
+        "sunday": "日"
+    },
+    "history": {
+        "duration": "作業時間",
+        "break": "休憩"
+    },
+    "copyright": "© 2026 Coco-K"
 }
