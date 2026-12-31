@@ -1,17 +1,24 @@
 @import "./style.css";
 
-#character-window {
-    height: 500px;
-    width: 400px;
+body {
+    height: 100dvh;
 
-    border: 3px dotted white;
-    background-color: rgb(164, 164, 164);
-
-    align-self: center;
-    justify-self: center;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
 }
 
-#character-window>svg {
-    height: 100%;
-    width: 100%;
+header {
+    grid-row-start: 1;
+    grid-row-end: 1;
+}
+
+nav {
+    display: none;
+}
+
+main {
+    grid-row-start: 2;
+    grid-row-end: 2;
+    min-height: 0;
+    color: var(--main-text-on-background);
 }
