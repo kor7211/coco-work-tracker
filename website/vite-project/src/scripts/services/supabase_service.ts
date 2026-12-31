@@ -43,7 +43,7 @@ export async function getHistories (
             .limit(limit);
 
         if (error) {
-            throw new Error(error);
+            throw new Error(error.message);
         }
 
         histories = data;
@@ -93,14 +93,10 @@ function validateDateFormat(date: Date): boolean {
  * @returns {str} Url for image.
  */
 async function getImageUrl(path: string): Promise<string> {
-    const { data, error } = client
+    const { data } = client
         .storage
         .from('history-images')
         .getPublicUrl(path);
-    
-    if (error) {
-        throw error;
-    }
 
     return data.publicUrl;
 }

@@ -8,7 +8,9 @@ export default defineConfig({
     base: "/",
 
     build: {
-        outDir: "../frontend",
+        outDir: fileURLToPath(
+            new URL("../frontend", import.meta.url)
+        ),
         emptyOutDir: true,
 
         rollupOptions: {

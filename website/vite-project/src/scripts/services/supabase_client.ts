@@ -1,5 +1,5 @@
 import { createClient } from
-    'https://esm.sh/@supabase/supabase-js@2';
+    '@supabase/supabase-js';
 
 const SUPABASE_URL =
     'https://wdxlljbnprencuzyentl.supabase.co';
