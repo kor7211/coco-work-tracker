@@ -51,16 +51,30 @@ body>header {
     visibility: visible;
 }
 
-body>header>button.i18n-button {
+button.i18n-button {
     /* Visual */
     background-color: transparent;
-    color: var(--main-text-on-background);
+    color: var(--gray-light);
     border: none;
-    border-bottom: 3px solid var(--primary-color);
+    
     font-family: var(--ui-font);
     
     /* Position */
     margin-left: auto;
+
+    /* Animation*/
+    transition: 0.1s ease-in;
+    transform: scale(1);
+}
+
+button.i18n-button:hover {
+    transition: 0.1s ease-in;
+    transform: scale(1.2);
+    border-bottom: 3px solid var(--tertiary-color);
+}
+
+button.i18n-button span.selected {
+    color: var(--white);
 }
 
 .hamburger-menu {
