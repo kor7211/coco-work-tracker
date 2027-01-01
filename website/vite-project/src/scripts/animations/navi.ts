@@ -1,10 +1,9 @@
 import { Character, type Animation, loadSVG } from "./character.ts";
-import naviSvgUrl from "../../assets/images/navi/navi.svg?url";
 
 export class Navi extends Character {
     public body: SVGSVGElement | false  = false;
     async loadAllData(): Promise<void> {
-        this.body = await loadSVG(naviSvgUrl);
+        this.body = await loadSVG("/src/assets/images/navi/navi.svg");
     }
 
     public override createIdleAnimation(): Animation {
